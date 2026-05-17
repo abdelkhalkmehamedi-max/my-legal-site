@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميزان العدالة — البوابة القانونية</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #fff; color: #1a1a1a; }
+
+/* LANGUAGE */
+.lang-en { display: none; }
+.lang-ar { display: block; }
+.en-mode .lang-en { display: block; }
+.en-mode .lang-ar { display: none; }
+.en-mode, .en-mode * { direction: ltr; }
+
+/* NAV */
+.nav {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; }
+.nav-logo {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: #185FA5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.brand-text { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+.brand-sub { font-size: 11px; color: #999; }
+.nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.nav-btn {
+  padding: 7px 13px; border-radius: 8px; font-size: 13px;
+  color: #555; cursor: pointer; border: none; background: none;
+  font-family: inherit; transition: background 0.15s;
+}
+.nav-btn:hover { background: #f0f0f0; color: #111; }
+.lang-btn {
+  padding: 6px 13px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  cursor: pointer; border: 1px solid #ccc; background: #f5f5f5;
+  color: #333; font-family: inherit; margin-right: 6px;
+}
+.en-mode .lang-btn { margin-right: 0; margin-left: 6px; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #042C53 0%, #185FA5 55%, #378ADD 100%);
+  padding: 4rem 2rem; text-align: center; color: #fff;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px; padding: 5px 16px;
+  font-size: 13px; margin-bottom: 1.5rem;
+}
+.hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 1rem; line-height: 1.4; }
+.hero p { font-size: 15px; opacity: 0.88; margin-bottom: 2rem; max-width: 540px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.btn-white {
+  padding: 11px 24px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  background: #fff; color: #185FA5; border: none; cursor: pointer; font-family: inherit;
+}
+.btn-border {
+  padding: 11px 24px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.7);
+  cursor: pointer; font-family: inherit;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+  padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);
+}
+.stat-num { font-size: 26px; font-weight: 700; }
+.stat-lbl { font-size: 12px; opacity: 0.75; margin-top: 3px; }
+
+/* SECTIONS */
+.sec { padding: 2.8rem 1.5rem; }
+.sec-alt { padding: 2.8rem 1.5rem; background: #f7f8fa; }
+.sec-head { text-align: center; margin-bottom: 2rem; }
+.sec-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; color: #111; }
+.sec-sub { font-size: 14px; color: #888; }
+
+/* SERVICES GRID */
+.grid-6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.card {
+  background: #fff; border: 1px solid #e5e5e5; border-radius: 14px;
+  padding: 1.4rem 1.1rem; transition: box-shadow 0.2s, transform 0.2s;
+  cursor: default;
+}
+.card:hover { box-shadow: 0 4px 20px rgba(24,95,165,0.12); transform: translateY(-3px); border-color: #b0cfe8; }
+.card-icon {
+  width: 48px; height: 48px; border-radius: 10px; background: #E6F1FB;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 0.9rem;
+}
+.card-title { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 5px; }
+.card-desc { font-size: 12px; color: #888; line-height: 1.6; }
+
+/* FAQ */
+.faq-wrap { max-width: 660px; margin: 0 auto; }
+.faq-item { border: 1px solid #e5e5e5; border-radius: 10px; margin-bottom: 10px; overflow: hidden; background: #fff; }
+.faq-q {
+  width: 100%; padding: 1rem 1.1rem;
+  font-size: 14px; font-weight: 700; color: #111;
+  cursor: pointer; border: none; background: none;
+  display: flex; justify-content: space-between; align-items: center;
+  text-align: right; font-family: inherit; gap: 10px;
+}
+.en-mode .faq-q { text-align: left; }
+.faq-arrow { font-size: 16px; transition: transform 0.25s; flex-shrink: 0; }
+.faq-q.open .faq-arrow { transform: rotate(180deg); }
+.faq-body { display: none; padding: 0 1.1rem 1rem; font-size: 13px; color: #666; line-height: 1.8; }
+.faq-body.open { display: block; }
+
+/* CONTACT */
+.contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 1.6rem; }
+.contact-card {
+  background: #f0f4f9; border-radius: 10px; padding: 1rem 1.1rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.contact-icon { font-size: 26px; flex-shrink: 0; }
+.contact-lbl { font-size: 11px; color: #888; margin-bottom: 2px; }
+.contact-val { font-size: 13px; font-weight: 700; color: #111; }
+.form-box { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 1.6rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.form-grp { margin-bottom: 12px; }
+.form-lbl { font-size: 12px; color: #888; margin-bottom: 5px; display: block; }
+input, select, textarea {
+  width: 100%; padding: 9px 13px; border: 1px solid #ccc;
+  border-radius: 8px; font-size: 13px; background: #f8f9fb;
+  color: #111; font-family: inherit; transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: #185FA5; background: #fff; }
+textarea { resize: vertical; min-height: 95px; }
+.send-btn {
+  width: 100%; padding: 12px; background: #185FA5; color: #fff;
+  border: none; border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: background 0.15s;
+}
+.send-btn:hover { background: #0e4a8a; }
+
+/* FOOTER */
+.footer { background: #042C53; color: rgba(255,255,255,0.78); padding: 2.5rem 1.5rem 1.2rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.8rem; margin-bottom: 1.8rem; }
+.footer-title { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.footer-txt { font-size: 12px; line-height: 1.8; }
+.footer-h { color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.footer-list { list-style: none; }
+.footer-list li { font-size: 12px; padding: 3px 0; }
+.footer-list li:hover { color: #fff; cursor: pointer; }
+.footer-sep { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.1rem; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.footer-note { opacity: 0.55; font-size: 11px; }
+
+@media (max-width: 580px) {
+  .form-row { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 22px; }
+  .nav-btn { padding: 6px 8px; font-size: 12px; }
+  .hero { padding: 3rem 1.2rem; }
+}
+</style>
+</head>
+<body>
+<div id="site">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">⚖️</div>
+    <div>
+      <div class="brand-text lang-ar">ميزان العدالة</div>
+      <div class="brand-text lang-en">Justice Scale</div>
+      <div class="brand-sub lang-ar">البوابة القانونية</div>
+      <div class="brand-sub lang-en">Legal Portal</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn lang-ar" onclick="goTo('services')">الخدمات</button>
+    <button class="nav-btn lang-en" onclick="goTo('services')">Services</button>
+    <button class="nav-btn lang-ar" onclick="goTo('faq')">الأسئلة الشائعة</button>
+    <button class="nav-btn lang-en" onclick="goTo('faq')">FAQ</button>
+    <button class="nav-btn lang-ar" onclick="goTo('contact')">تواصل معنا</button>
+    <button class="nav-btn lang-en" onclick="goTo('contact')">Contact</button>
+    <button class="lang-btn" onclick="toggleLang()">EN / عربي</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge lang-ar">⚖️ بوابة قانونية موثوقة</div>
+  <div class="hero-badge lang-en">⚖️ Trusted Legal Portal</div>
+  <h1 class="lang-ar">حقوقك بيدك — نقدّم لك المعرفة القانونية</h1>
+  <h1 class="lang-en">Your Rights, Your Power — Legal Knowledge for All</h1>
+  <p class="lang-ar">منصة شاملة للمعلومات القانونية باللغتين العربية والإنجليزية. نبسّط القانون ليكون في متناول الجميع.</p>
+  <p class="lang-en">A comprehensive platform for legal information in Arabic and English. We simplify law for everyone.</p>
+  <div class="hero-btns">
+    <button class="btn-white lang-ar" onclick="goTo('services')">استعرض الخدمات</button>
+    <button class="btn-white lang-en" onclick="goTo('services')">Browse Services</button>
+    <button class="btn-border lang-ar" onclick="goTo('contact')">تواصل معنا</button>
+    <button class="btn-border lang-en" onclick="goTo('contact')">Contact Us</button>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">12</div>
+      <div class="stat-lbl lang-ar">تخصصاً قانونياً</div>
+      <div class="stat-lbl lang-en">Legal Specialties</div>
+    </div>
+    <div>
+      <div class="stat-num">+20k</div>
+      <div class="stat-lbl lang-ar">زيارة شهرياً</div>
+      <div class="stat-lbl lang-en">Monthly Visits</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl lang-ar">محتوى مجاني</div>
+      <div class="stat-lbl lang-en">Free Content</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="sec" id="services">
+  <div class="sec-head">
+    <div class="sec-title lang-ar">مجالات القانون</div>
+    <div class="sec-title lang-en">Areas of Law</div>
+    <div class="sec-sub lang-ar">نغطي أبرز التخصصات القانونية بمحتوى موثوق ومبسّط</div>
+    <div class="sec-sub lang-en">We cover key legal specialties with reliable, simplified content</div>
+  </div>
+  <div class="grid-6">
+    <div class="card">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title lang-ar">القانون المدني</div>
+      <div class="card-title lang-en">Civil Law</div>
+      <div class="card-desc lang-ar">العقود، الملكية، التعويضات والنزاعات المدنية</div>
+      <div class="card-desc lang-en">Contracts, property, damages & civil disputes</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💼</div>
+      <div class="card-title lang-ar">قانون العمل</div>
+      <div class="card-title lang-en">Labor Law</div>
+      <div class="card-desc lang-ar">حقوق العمال، عقود التوظيف والفصل التعسفي</div>
+      <div class="card-desc lang-en">Workers' rights, employment contracts & wrongful termination</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">👨‍👩‍👧</div>
+      <div class="card-title lang-ar">قانون الأسرة</div>
+      <div class="card-title lang-en">Family Law</div>
+      <div class="card-desc lang-ar">الزواج، الطلاق، الحضانة والنفقة</div>
+      <div class="card-desc lang-en">Marriage, divorce, custody & alimony</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <div class="card-title lang-ar">القانون التجاري</div>
+      <div class="card-title lang-en">Commercial Law</div>
+      <div class="card-desc lang-ar">الشركات، العقود التجارية والإفلاس</div>
+      <div class="card-desc lang-en">Companies, commercial contracts & bankruptcy</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <div class="card-title lang-ar">القانون الجنائي</div>
+      <div class="card-title lang-en">Criminal Law</div>
+      <div class="card-desc lang-ar">الجرائم، الدفاع القانوني وإجراءات التقاضي</div>
+      <div class="card-desc lang-en">Crimes, legal defense & court procedures</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <div class="card-title lang-ar">القانون الدولي</div>
+      <div class="card-title lang-en">International Law</div>
+      <div class="card-desc lang-ar">المعاهدات، حقوق الإنسان والنزاعات الدولية</div>
+      <div class="card-desc lang-en">Treaties, human rights & international disputes</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="sec-alt" id="faq">
+  <div class="sec-head">
+    <div class="sec-title lang-ar">أسئلة شائعة</div>
+    <div class="sec-title lang-en">Frequently Asked Questions</div>
+    <div class="sec-sub lang-ar">إجابات على أبرز الاستفسارات القانونية</div>
+    <div class="sec-sub lang-en">Answers to the most common legal questions</div>
+  </div>
+  <div class="faq-wrap">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="lang-ar">هل المحتوى القانوني مجاني تماماً؟</span>
+        <span class="lang-en">Is the legal content completely free?</span>
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-body lang-ar">نعم، جميع المعلومات القانونية المنشورة على الموقع متاحة مجاناً لجميع الزوار.</div>
+      <div class="faq-body lang-en">Yes, all legal information published on the site is freely available to all visitors.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="lang-ar">هل يمكنني الحصول على استشارة قانونية مباشرة؟</span>
+        <span class="lang-en">Can I get direct legal advice?</span>
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-body lang-ar">يمكنك التواصل مع فريقنا عبر نموذج الاتصال لطلب استشارة قانونية متخصصة.</div>
+      <div class="faq-body lang-en">You can contact our team via the contact form to request a specialized legal consultation.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="lang-ar">هل المعلومات القانونية محدّثة وموثوقة؟</span>
+        <span class="lang-en">Is the legal information updated and reliable?</span>
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-body lang-ar">نعم، يراجع فريق متخصص جميع المحتوى ويُحدَّث بانتظام وفق أحدث التشريعات.</div>
+      <div class="faq-body lang-en">Yes, a specialized team reviews all content and updates it regularly according to the latest legislation.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="lang-ar">ما الفرق بين المعلومة القانونية والاستشارة القانونية؟</span>
+        <span class="lang-en">What is the difference between legal information and legal advice?</span>
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-body lang-ar">المعلومة القانونية هي شرح عام للقوانين والحقوق، أما الاستشارة فهي تحليل متخصص لحالتك الفردية من قِبَل محامٍ مرخَّص.</div>
+      <div class="faq-body lang-en">Legal information is a general explanation of laws and rights, while advice is a specialized analysis of your individual case by a licensed lawyer.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec" id="contact">
+  <div class="sec-head">
+    <div class="sec-title lang-ar">تواصل معنا</div>
+    <div class="sec-title lang-en">Contact Us</div>
+    <div class="sec-sub lang-ar">نحن هنا للإجابة على استفساراتك القانونية</div>
+    <div class="sec-sub lang-en">We are here to answer your legal inquiries</div>
+  </div>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-lbl lang-ar">البريد الإلكتروني</div>
+        <div class="contact-lbl lang-en">Email</div>
+        <div class="contact-val">info@justicescale.dz</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-lbl lang-ar">الهاتف</div>
+        <div class="contact-lbl lang-en">Phone</div>
+        <div class="contact-val">+213 41 00 00 00</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-lbl lang-ar">الموقع</div>
+        <div class="contact-lbl lang-en">Location</div>
+        <div class="contact-val lang-ar">وهران، الجزائر</div>
+        <div class="contact-val lang-en">Oran, Algeria</div>
+      </div>
+    </div>
+  </div>
+  <div class="form-box">
+    <div class="form-row">
+      <div class="form-grp">
+        <label class="form-lbl lang-ar">الاسم الكامل</label>
+        <label class="form-lbl lang-en">Full Name</label>
+        <input type="text" placeholder="أدخل اسمك / Enter your name">
+      </div>
+      <div class="form-grp">
+        <label class="form-lbl lang-ar">البريد الإلكتروني</label>
+        <label class="form-lbl lang-en">Email Address</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+    </div>
+    <div class="form-grp">
+      <label class="form-lbl lang-ar">مجال الاستفسار</label>
+      <label class="form-lbl lang-en">Area of Inquiry</label>
+      <select>
+        <option>القانون المدني / Civil Law</option>
+        <option>قانون العمل / Labor Law</option>
+        <option>قانون الأسرة / Family Law</option>
+        <option>القانون التجاري / Commercial Law</option>
+        <option>القانون الجنائي / Criminal Law</option>
+        <option>القانون الدولي / International Law</option>
+      </select>
+    </div>
+    <div class="form-grp">
+      <label class="form-lbl lang-ar">رسالتك</label>
+      <label class="form-lbl lang-en">Your Message</label>
+      <textarea placeholder="اكتب استفسارك هنا... / Write your inquiry here..."></textarea>
+    </div>
+    <button class="send-btn lang-ar">✉️ إرسال الرسالة</button>
+    <button class="send-btn lang-en">✉️ Send Message</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-title lang-ar">⚖️ ميزان العدالة</div>
+      <div class="footer-title lang-en">⚖️ Justice Scale</div>
+      <div class="footer-txt lang-ar">بوابتك الموثوقة للمعرفة القانونية باللغتين العربية والإنجليزية.</div>
+      <div class="footer-txt lang-en">Your trusted gateway to legal knowledge in Arabic and English.</div>
+    </div>
+    <div>
+      <div class="footer-h lang-ar">التخصصات</div>
+      <div class="footer-h lang-en">Specialties</div>
+      <ul class="footer-list">
+        <li class="lang-ar">القانون المدني</li><li class="lang-en">Civil Law</li>
+        <li class="lang-ar">قانون العمل</li><li class="lang-en">Labor Law</li>
+        <li class="lang-ar">قانون الأسرة</li><li class="lang-en">Family Law</li>
+        <li class="lang-ar">القانون التجاري</li><li class="lang-en">Commercial Law</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h lang-ar">روابط سريعة</div>
+      <div class="footer-h lang-en">Quick Links</div>
+      <ul class="footer-list">
+        <li class="lang-ar">من نحن</li><li class="lang-en">About Us</li>
+        <li class="lang-ar">الأسئلة الشائعة</li><li class="lang-en">FAQ</li>
+        <li class="lang-ar">سياسة الخصوصية</li><li class="lang-en">Privacy Policy</li>
+        <li class="lang-ar">شروط الاستخدام</li><li class="lang-en">Terms of Use</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-sep">
+    <span class="lang-ar">© 2026 ميزان العدالة. جميع الحقوق محفوظة.</span>
+    <span class="lang-en">© 2026 Justice Scale. All rights reserved.</span>
+    <span class="footer-note lang-ar">المحتوى للأغراض الإعلامية فقط — لا يُعدّ استشارة قانونية</span>
+    <span class="footer-note lang-en">For informational purposes only — not legal advice</span>
+  </div>
+</div>
+
+</div><!-- #site -->
+
+<script>
+var isEn = false;
+
+function toggleLang() {
+  isEn = !isEn;
+  var site = document.getElementById('site');
+  var html = document.documentElement;
+  if (isEn) {
+    site.classList.add('en-mode');
+    html.setAttribute('dir', 'ltr');
+    html.setAttribute('lang', 'en');
+  } else {
+    site.classList.remove('en-mode');
+    html.setAttribute('dir', 'rtl');
+    html.setAttribute('lang', 'ar');
+  }
+}
+
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleFaq(btn) {
+  var item = btn.parentElement;
+  var bodies = item.querySelectorAll('.faq-body');
+  var isOpen = btn.classList.contains('open');
+
+  // close all
+  var allBtns = document.querySelectorAll('.faq-q');
+  var allBodies = document.querySelectorAll('.faq-body');
+  for (var i = 0; i < allBtns.length; i++) allBtns[i].classList.remove('open');
+  for (var i = 0; i < allBodies.length; i++) allBodies[i].classList.remove('open');
+
+  // open clicked if it was closed
+  if (!isOpen) {
+    btn.classList.add('open');
+    for (var i = 0; i < bodies.length; i++) bodies[i].classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
